@@ -30,8 +30,9 @@ export type PromoCheckoutResult =
  */
 export function applyPromoCode(input: PromoCheckoutInput): PromoCheckoutResult {
   const now = input.now ?? new Date();
+  const code = input.rawCode.trim().toUpperCase();
 
-  if (!input.rawCode) {
+  if (!code) {
     return {
       ok: false,
       errorCode: "PROMO_CODE_EMPTY",
@@ -39,7 +40,7 @@ export function applyPromoCode(input: PromoCheckoutInput): PromoCheckoutResult {
     };
   }
 
-  const promo = ACTIVE_PROMOS.get(input.rawCode);
+  const promo = ACTIVE_PROMOS.get(code);
 
   if (!promo) {
     return {
